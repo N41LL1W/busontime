@@ -18,10 +18,18 @@ const empresas = [
   {
     nome: "Rápido d'Oeste",
     url: "https://suburbano.rapidodoeste.com.br",
-    descricao: "17 linhas suburbanas: Pontal, Cravinhos, Jaboticabal, São Simão, Taquaritinga e mais.",
+    descricao: "Linhas suburbanas: Pontal, Cravinhos, Jaboticabal, São Simão, Taquaritinga e mais.",
     cor: "bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-violet-200",
   },
+  {
+    nome: "Petitto",
+    url: "https://www.petitto.com.br/horarios",
+    descricao: "Linhas Guariba, Pradópolis e Dumont ↔ Ribeirão Preto.",
+    cor: "bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-200",
+  },
 ];
+
+const circulares = ["Brodowski", "Jardinópolis", "Batatais", "Barretos", "São Joaquim da Barra"];
 
 export default function AboutPage() {
   return (
@@ -30,14 +38,13 @@ export default function AboutPage() {
         <title>Sobre — BusOnTime</title>
         <meta
           name="description"
-          content="Sobre o BusOnTime: horários de ônibus suburbanos do interior de SP."
+          content="Sobre o BusOnTime: horários de ônibus suburbanos e circulares municipais da região de Ribeirão Preto."
         />
       </Head>
 
       <div className="min-h-screen bg-background pb-24">
         <div className="mx-auto max-w-2xl px-4 py-8 space-y-6">
 
-          {/* Header */}
           <div className="rounded-2xl border bg-card p-6 shadow-sm">
             <div className="flex items-center gap-3 mb-4">
               <div className="rounded-xl bg-primary/10 p-3">
@@ -45,28 +52,26 @@ export default function AboutPage() {
               </div>
               <div>
                 <h1 className="text-2xl font-bold text-foreground">BusOnTime</h1>
-                <p className="text-sm text-muted-foreground">Horários de ônibus suburbanos</p>
+                <p className="text-sm text-muted-foreground">Horários de ônibus da região de Ribeirão Preto</p>
               </div>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              O BusOnTime reúne os horários de ônibus suburbanos do interior de São Paulo em um só lugar.
-              Consulte horários, compare tarifas entre empresas e encontre o próximo ônibus da sua rota.
+              O BusOnTime reúne em um só lugar os horários de ônibus suburbanos e dos circulares
+              municipais da região de Ribeirão Preto. Consulte horários, compare tarifas entre
+              empresas, veja o itinerário e configure alarmes para não perder o ônibus.
             </p>
           </div>
 
-          {/* Empresas */}
           <div className="rounded-2xl border bg-card p-6 shadow-sm space-y-4">
             <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
               <MapPin className="h-4 w-4 text-primary" />
-              Empresas disponíveis
+              Empresas de ônibus suburbanos
             </h2>
             <div className="space-y-3">
               {empresas.map((e) => (
                 <div key={e.nome} className="rounded-xl border bg-muted/20 p-4">
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${e.cor}`}>
-                      {e.nome}
-                    </span>
+                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${e.cor}`}>{e.nome}</span>
                     <a
                       href={e.url}
                       target="_blank"
@@ -82,7 +87,27 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Como funciona */}
+          <div className="rounded-2xl border bg-card p-6 shadow-sm space-y-3">
+            <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
+              <Bus className="h-4 w-4 text-primary" />
+              Circulares municipais
+            </h2>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Horários dos ônibus circulares das prefeituras, ponto a ponto, publicados pelas
+              Secretarias de Transporte e Trânsito de cada cidade.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {circulares.map((c) => (
+                <span key={c} className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-foreground">
+                  {c}
+                </span>
+              ))}
+            </div>
+            <Link href="/circular" className="inline-block text-xs text-primary hover:underline">
+              Ver horários dos circulares →
+            </Link>
+          </div>
+
           <div className="rounded-2xl border bg-card p-6 shadow-sm space-y-4">
             <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
               <Database className="h-4 w-4 text-primary" />
@@ -91,33 +116,30 @@ export default function AboutPage() {
             <div className="space-y-3 text-sm text-muted-foreground">
               <div className="flex gap-3">
                 <span className="shrink-0 rounded-full bg-primary/10 text-primary w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
-                <p>Os horários são coletados automaticamente dos sites oficiais das empresas toda semana.</p>
+                <p>Os horários vêm dos sites oficiais das empresas e dos quadros publicados pelas prefeituras.</p>
               </div>
               <div className="flex gap-3">
                 <span className="shrink-0 rounded-full bg-primary/10 text-primary w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
-                <p>Os dados são armazenados em banco de dados e servidos rapidamente para você.</p>
+                <p>Os dados ficam organizados em um banco de dados, para a consulta ser rápida.</p>
               </div>
               <div className="flex gap-3">
                 <span className="shrink-0 rounded-full bg-primary/10 text-primary w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
-                <p>Quando há mudança nos horários, o banco é atualizado automaticamente.</p>
+                <p>Atualizamos periodicamente e pedimos às empresas e prefeituras a confirmação dos horários.</p>
               </div>
             </div>
           </div>
 
-          {/* Atualização */}
           <div className="rounded-2xl border bg-card p-6 shadow-sm">
             <h2 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-3">
               <RefreshCw className="h-4 w-4 text-primary" />
               Atualização dos dados
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Os horários são atualizados automaticamente toda segunda-feira.
-              Apesar disso, horários podem mudar sem aviso prévio — confirme sempre
-              com a empresa antes de viajar.
+              Os horários são atualizados periodicamente, mas podem mudar sem aviso prévio.
+              Confirme sempre com a empresa ou a prefeitura antes de viajar.
             </p>
           </div>
 
-          {/* Sugerir rota */}
           <Link
             href="/suggest"
             className="flex items-center justify-between rounded-2xl border bg-card p-5 hover:bg-muted/30 transition-colors shadow-sm group"
@@ -129,11 +151,9 @@ export default function AboutPage() {
             <span className="text-primary text-lg group-hover:translate-x-1 transition-transform">→</span>
           </Link>
 
-          {/* Rodapé */}
           <p className="text-center text-xs text-muted-foreground pt-2">
-            BusOnTime © {new Date().getFullYear()} · Desenvolvido com ❤️ para o interior de SP
+            BusOnTime © {new Date().getFullYear()}
           </p>
-
         </div>
       </div>
     </>

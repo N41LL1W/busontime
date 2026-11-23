@@ -50,6 +50,7 @@ const empresaCor: Record<string, string> = {
   "Viação São Bento": "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200",
   "Ribe Transporte": "bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-200",
   "Rápido d'Oeste": "bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-200",
+  "Petitto": "bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-200",
 };
 
 function slugify(texto: string) {

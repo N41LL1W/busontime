@@ -41,12 +41,14 @@ const empresaCor: Record<string, string> = {
   saobento:     "bg-blue-100 text-blue-800 border-blue-200",
   ribe:         "bg-green-100 text-green-800 border-green-200",
   rapidodoeste: "bg-violet-100 text-violet-800 border-violet-200",
+  petitto: "bg-orange-100 text-orange-800 border-orange-200",
 };
 
 const empresaCorDark: Record<string, string> = {
   saobento:     "dark:bg-blue-900/30 dark:text-blue-200 dark:border-blue-800",
   ribe:         "dark:bg-green-900/30 dark:text-green-200 dark:border-green-800",
   rapidodoeste: "dark:bg-violet-900/30 dark:text-violet-200 dark:border-violet-800",
+  petitto: "dark:bg-orange-900/30 dark:text-orange-200 dark:border-orange-800",
 };
 
 function slugify(texto: string) {
@@ -206,7 +208,7 @@ export default function RotaPage({ origem, destino, rotas, rotasVolta }: Props) 
       <div className="min-h-screen bg-background pb-24">
         <div className="mx-auto max-w-3xl px-4 py-6 space-y-5">
 
-          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
+          <Link href="/horarios" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
             <ChevronLeft className="h-4 w-4" /> Voltar para busca
           </Link>
 

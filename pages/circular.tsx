@@ -208,7 +208,7 @@ export default function CircularesPage({ cidades }: Props) {
         <div className="text-center">
           <Bus className="mx-auto h-10 w-10 text-muted-foreground/30 mb-3" />
           <p className="text-muted-foreground">Nenhum circular disponível no momento.</p>
-          <Link href="/" className="text-sm text-primary hover:underline mt-3 inline-block">Voltar para busca</Link>
+          <Link href="/horarios" className="text-sm text-primary hover:underline mt-3 inline-block">Voltar para busca</Link>
         </div>
       </div>
     );
@@ -225,7 +225,7 @@ export default function CircularesPage({ cidades }: Props) {
         <div className="mx-auto max-w-2xl px-4 py-6 space-y-4">
 
           <div className="flex items-center justify-between">
-            <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
+            <Link href="/horarios" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
               <ChevronLeft className="h-4 w-4" /> Voltar para busca de suburbanos
             </Link>
           </div>
