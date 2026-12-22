@@ -99,9 +99,17 @@ function MyApp({ Component, pageProps }: AppProps) {
         <NavBar />
         <footer className="text-center p-4 pt-0 pb-20 text-sm text-muted-foreground space-y-1">
           <p>© {new Date().getFullYear()} BusOnTime</p>
-          <Link href="/privacy" className="hover:text-primary hover:underline">
-            Política de Privacidade
-          </Link>
+            <div className="flex justify-center gap-5">
+              <Link href="/privacy" className="hover:text-primary hover:underline">
+                Política de Privacidade
+              </Link>
+              <Link href="/contato" className="hover:text-primary hover:underline">
+                Contato
+              </Link>
+              <Link href="/anuncie" className="hover:text-primary hover:underline">
+                Anuncie
+              </Link>
+            </div>
         </footer>
       </div>
       <Analytics />

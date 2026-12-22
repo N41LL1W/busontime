@@ -150,10 +150,6 @@ export default function AboutPage() {
             </div>
             <span className="text-primary text-lg group-hover:translate-x-1 transition-transform">→</span>
           </Link>
-
-          <p className="text-center text-xs text-muted-foreground pt-2">
-            BusOnTime © {new Date().getFullYear()}
-          </p>
         </div>
       </div>
     </>
