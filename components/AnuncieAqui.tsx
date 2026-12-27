@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { ANUNCIOS_ATIVOS } from "../lib/siteConfig";
@@ -129,8 +130,13 @@ function formatoDaPrevia(previa: string | null, slot: Slot): Formato | null {
  * 3) senão, o convite "Anuncie aqui".
  */
 export function EspacoPublicitario({ slot, className = "" }: { slot: Slot; className?: string }) {
-  const { pathname, query } = useRouter();
-  const previa = typeof query.previa === "string" ? query.previa : null;
+  const { pathname, asPath } = useRouter();
+  const [previa, setPrevia] = useState<string | null>(null);
+
+  // Lê o ?previa= direto do endereço do navegador (funciona em página estática)
+  useEffect(() => {
+    setPrevia(new URLSearchParams(window.location.search).get("previa"));
+  }, [asPath]);
 
   const modelo = formatoDaPrevia(previa, slot);
   if (modelo) {
