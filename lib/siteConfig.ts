@@ -14,33 +14,50 @@ export const WHATSAPP_CONTATO = ""; // só números, com 55 + DDD. Ex.: "5516999
 export const AUDIENCIA: { acessosPorMes: number } | null = null;
 
 export type FormatoAnuncio = {
+  id: "faixa" | "retangulo" | "cartao";
   nome: string;
   tamanho: string;
   onde: string;
   valor: string | null; // null = "sob consulta"
 };
 
-// Ponto de partida: ajuste tamanhos, locais e valores ao que você quiser vender.
 export const FORMATOS_ANUNCIO: FormatoAnuncio[] = [
   {
-    nome: "Banner retangular",
-    tamanho: "300 × 250 px",
-    onde: "Final da página inicial e das páginas de rota",
+    id: "faixa",
+    nome: "Faixa no topo",
+    tamanho: "Computador 640 × 100 px · Celular 320 × 100 px (envie as duas artes)",
+    onde: "Topo de todas as páginas, exceto a inicial",
     valor: null,
   },
   {
-    nome: "Banner horizontal",
-    tamanho: "728 × 90 px (computador) e 320 × 100 px (celular)",
-    onde: "Entre os blocos da página inicial",
+    id: "retangulo",
+    nome: "Retângulo no rodapé",
+    tamanho: "300 × 250 px (igual no computador e no celular)",
+    onde: "Rodapé de todas as páginas, exceto a inicial",
     valor: null,
   },
   {
-    nome: "Cartão patrocinado",
-    tamanho: "600 × 300 px (proporção 2:1), título de até 40 caracteres e texto de até 90",
-    onde: "Bloco destacado na página inicial",
+    id: "cartao",
+    nome: "Cartão no rodapé",
+    tamanho: "600 × 300 px (proporção 2:1). No celular a arte reduz, então use letras grandes",
+    onde: "Rodapé de todas as páginas, exceto a inicial",
     valor: null,
   },
 ];
+
+// Anúncios contratados. Vazio = aparece o convite "Anuncie aqui".
+export type AnuncioAtivo = {
+  slot: "topo" | "rodape";
+  formato: "faixa" | "retangulo" | "cartao";
+  paginas?: "todas" | "rotas" | "circulares"; // padrão: todas
+  imagem?: string; // use esta se tiver uma arte só
+  imagemDesktop?: string; // ou estas duas
+  imagemMobile?: string;
+  link: string;
+  alt: string;
+};
+
+export const ANUNCIOS_ATIVOS: AnuncioAtivo[] = [];
 
 export const PRAZOS_ANUNCIO = ["7 dias", "15 dias", "30 dias"];
 

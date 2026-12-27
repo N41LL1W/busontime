@@ -10,6 +10,7 @@ import {
   linkEmail,
   linkWhatsApp,
 } from "../lib/siteConfig";
+import PreviaFormatos from "../components/PreviaFormatos";
 
 const passos = [
   "Escolha o formato e o período do anúncio.",
@@ -69,6 +70,8 @@ export default function AnunciePage() {
               Períodos: {PRAZOS_ANUNCIO.join(", ")}. Valores e condições combinados no contato.
             </p>
           </section>
+
+          <PreviaFormatos />
 
           <section className="rounded-2xl border bg-card p-5 shadow-sm">
             <h2 className="text-base font-semibold text-foreground">Requisitos da mídia</h2>
