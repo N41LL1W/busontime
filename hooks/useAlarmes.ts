@@ -121,8 +121,9 @@ function getSnapshot() {
 }
 
 // ── Hook ──────────────────────────────────────────────────────────────────
+const SNAPSHOT_SERVIDOR: Alarme[] = [];
 export function useAlarmes() {
-  const alarmes = useSyncExternalStore(subscribe, getSnapshot, () => []);
+  const alarmes = useSyncExternalStore(subscribe, getSnapshot, () => SNAPSHOT_SERVIDOR);
   const [permissao, setPermissao] = useState<NotificationPermission>("default");
 
   useEffect(() => {

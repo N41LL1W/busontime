@@ -98,7 +98,7 @@ function MyApp({ Component, pageProps }: AppProps) {
         </main>
         <NavBar />
         <footer className="text-center p-4 pt-0 pb-20 text-sm text-muted-foreground space-y-1">
-          <p>© {new Date().getFullYear()} BusOnTime</p>
+          <p suppressHydrationWarning>© {new Date().getFullYear()} BusOnTime</p>
             <div className="flex justify-center gap-5">
               <Link href="/privacy" className="hover:text-primary hover:underline">
                 Política de Privacidade

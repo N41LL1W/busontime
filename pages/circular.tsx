@@ -235,7 +235,7 @@ export default function CircularesPage({ cidades }: Props) {
               <div className="rounded-xl bg-primary/10 p-2.5"><Bus className="h-5 w-5 text-primary" /></div>
               <div>
                 <h1 className="text-xl font-bold text-foreground">Circulares Municipais</h1>
-                {dados && <p className="text-xs text-muted-foreground">Atualizado em {new Date(dados.atualizadoEm).toLocaleDateString("pt-BR")}</p>}
+                {dados && <p className="text-xs text-muted-foreground">Atualizado em {new Date(dados.atualizadoEm).toLocaleDateString("pt-BR", { timeZone: "UTC" })}</p>}
               </div>
             </div>
             {dados && <p className="text-sm text-muted-foreground">{dados.descricao}</p>}
