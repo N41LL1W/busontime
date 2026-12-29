@@ -10,6 +10,7 @@ import queryClient from '@/lib/reactQuery';
 import { Capacitor } from '@capacitor/core';
 import { AdMob, BannerAdOptions, BannerAdSize, BannerAdPosition } from '@capacitor-community/admob';
 import { Analytics } from '@vercel/analytics/react';
+import AnuncioNasPaginas from '@/components/AnuncioNasPaginas';
 
 function MyApp({ Component, pageProps }: AppProps) {
   const [darkMode, setDarkMode] = useState(false);
@@ -94,7 +95,9 @@ function MyApp({ Component, pageProps }: AppProps) {
         </header>
 
         <main>
+          <AnuncioNasPaginas>
           <Component {...pageProps} />
+          </AnuncioNasPaginas>
         </main>
         <NavBar />
         <footer className="text-center p-4 pt-0 pb-20 text-sm text-muted-foreground space-y-1">
